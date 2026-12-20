@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZeroCore — Open-source developer tools</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:#05070c;color:#f6f8ff;font:16px Arial,sans-serif}main,nav,footer{width:min(1160px,89%);margin:auto}nav,footer,.row,.brand,.btn{display:flex;align-items:center;gap:18px}nav,footer{height:88px;justify-content:space-between}header,section{border-bottom:1px solid #202532}a,button{color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;font:inherit;padding:0}a:hover,button:hover{color:#65c8ff}.brand{font-weight:700;font-size:25px;letter-spacing:-1px;gap:10px}nav .row{gap:30px;font-size:14px}.btn{display:inline-flex;border:1px solid #333b4e;border-radius:9px;padding:14px 20px;font-size:15px;font-weight:600;gap:12px;justify-content:center}.blue{background:#1764fa;color:white;border-color:#2678ff}.blue:hover{background:#327eff;color:white}nav .btn{padding:9px 15px}.hero{position:relative;display:flex;align-items:center;min-height:clamp(550px,46vw,675px)}.intro{position:relative;z-index:1;width:56%}canvas{position:absolute;width:58%;right:-5%;aspect-ratio:1.13;background:radial-gradient(ellipse,#06245577,transparent 69%)}.tag{font:12px monospace;letter-spacing:1.7px;color:#67bdff;text-transform:uppercase}.tag:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#359dff;box-shadow:0 0 12px #008cff;margin-right:11px;vertical-align:2px}h1{font-size:clamp(54px,6.35vw,94px);line-height:1;letter-spacing:-.069em;margin:26px 0 20px}span.accent{background:linear-gradient(105deg,#246cff,#37cdfc);background-clip:text;color:transparent}p{color:#aab4c7;font-size:18px;line-height:1.58;max-width:470px;margin:0 0 30px}.tools{padding:68px 0}h2{font-size:clamp(34px,4vw,56px);letter-spacing:-.055em;margin:16px 0}section p{max-width:740px;font-size:16px}.grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #293247;border-radius:16px;overflow:hidden;background:#0b101b}.panel{padding:24px;min-width:0}.panel+.panel{border-left:1px solid #293247;background:#0d1421}.top{display:flex;align-items:center;justify-content:space-between;height:34px;margin-bottom:16px;font-weight:bold}.small,footer{font-size:14px;color:#93a5c1}textarea,pre{font:15px/1.65 Consolas,monospace;color:#d4e5ff;width:100%;margin:0 0 15px;min-height:220px;white-space:pre-wrap;overflow-wrap:anywhere}textarea{background:#060a12;border:1px solid #273046;border-radius:9px;padding:14px;resize:vertical}pre{max-height:300px;overflow:auto}#ideas{padding:58px 0}.row{flex-wrap:wrap}
+@media(max-width:800px){nav .row{gap:14px}nav .internal{display:none}.hero{display:block;padding:64px 0 12px}.intro{width:100%}canvas{position:relative;width:100%;right:auto;display:block;max-width:480px;margin:auto}h1{font-size:clamp(45px,11vw,75px)}p{font-size:16px}.grid{display:block}.panel+.panel{border:0;border-top:1px solid #293247}nav{height:72px}.brand{font-size:21px}.btn{font-size:14px;padding:13px}.row{gap:10px}.panel{padding:16px}.tools{padding:44px 0}footer{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<header><nav><a class="brand" href="#"><svg width="37" height="37" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#104aff"/><stop offset="1" stop-color="#00cbff"/></linearGradient></defs><path fill="url(#g)" d="M27 3H87L99 17H33L16 34V67L32 83H99L84 97H27L2 72V28Z M35 26H87L55 58H87L77 71H25L57 39H24Z"/></svg>ZeroCore</a>
+<div class="row"><a class="internal" href="#demo" data-es="Herramientas">Tools</a><a class="internal" href="#ideas" data-es="Participa">Contribute</a><button id="lang" aria-label="Cambiar a español">ES</button><a class="btn" href="https://github.com/ZeroCoreLabs">GitHub ↗</a></div></nav></header>
+<main><section class="hero"><div class="intro"><div class="tag" data-es="Software de código abierto">Open-source software</div>
+<h1><span data-es="Menos tareas.">Less busywork.</span><br><span class="accent" data-es="Más código.">More building.</span></h1>
+<p data-es="Creamos herramientas para automatizar las tareas que se repiten con cada versión de tu software.">We build developer tools that automate the tasks you repeat every time you ship software.</p>
+<div class="row"><a class="btn blue" href="#demo" data-es="Probar la demo ↓">Try the demo ↓</a><a class="btn" href="https://github.com/ZeroCoreLabs" data-es="Ver en GitHub ↗">View on GitHub ↗</a></div></div><canvas aria-hidden="true"></canvas></section>
+<section class="tools" id="demo"><div class="tag" data-es="01 / Demo interactiva">01 / Interactive demo</div><h2 data-es="Generador de notas de versión">Release notes generator</h2>
+<p data-es="Escribe un cambio por línea. Usa feat: para novedades, fix: para correcciones y remove: para eliminaciones. El resto va en Otros cambios. Todo se procesa en tu navegador.">Enter one change per line. Use feat: for additions, fix: for fixes and remove: for removals. Other lines go under Changes. Everything runs in your browser.</p>
+<div class="grid"><div class="panel"><div class="top"><label for="input" data-es="Tus cambios">Your changes</label><button class="small" id="reset" data-es="Cargar ejemplo">Load sample</button></div><textarea id="input" maxlength="40000" spellcheck="false"></textarea><button class="blue btn" id="generate" data-es="Generar notas →">Generate notes →</button></div>
+<div class="panel"><div class="top"><span data-es="Notas de versión">Release notes</span><button class="small" id="copy" data-es="Copiar">Copy</button></div><pre id="output" aria-live="polite"></pre><button class="btn" id="download" data-es="Descargar .md ↓">Download .md ↓</button> <small role="status" id="msg"></small></div></div></section>
+<section id="ideas"><div class="tag" data-es="02 / Participa">02 / Contribute</div><h2 data-es="¿Qué tarea automatizarías?">What would you automate?</h2><p data-es="Cuéntanos qué pasos repites y qué resultado te gustaría obtener. Las sugerencias en GitHub son públicas. Usa datos de ejemplo.">Tell us which steps you repeat and what the result should look like. GitHub suggestions are public, so please use sample data.</p><a class="btn" href="https://github.com/ZeroCoreLabs/.github/issues/new" data-es="Proponer una idea en GitHub ↗">Suggest an idea on GitHub ↗</a></section></main>
+<footer>© 2026 ZeroCoreLabs<a href="#" data-es="Volver arriba ↑">Back to top ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id),input=$('input'),out=$('output'),msg=$('msg')
+let es=false
+const sample=()=>es?'feat: Exportar informes a PDF\nfix: Evitar avisos duplicados\nperf: Acelerar la búsqueda\nremove: Quitar el menú antiguo':'feat: Export reports as PDF\nfix: Prevent duplicate notifications\nperf: Speed up search\nremove: Retire the legacy menu'
+function render(){
+let groups=[[],[],[],[]],names=es?['Novedades','Correcciones','Otros cambios','Eliminaciones']:['Added','Fixed','Changes','Removed']
+for(let line of input.value.split('\n')){
+let s=line.trim().replace(/^[-*] +/,'').replace(/^[a-f0-9]{7,40} +/i,'')
+if(!s)continue
+let m=s.match(/^(feat|fix|remove|perf|docs|refactor|chore|test|style|build|ci)(?:\([^)]*\))?!?:\s*(.+)$/i)
+let k=m?m[1].toLowerCase():''
+groups[k==='feat'?0:k==='fix'?1:k==='remove'?3:2].push('- '+(m?m[2]:s))}
+let result=groups.map((g,i)=>g.length?'## '+names[i]+'\n'+g.join('\n'):'').filter(Boolean).join('\n\n')
+out.textContent=result||(es?'Añade algún cambio.':'Enter a change to begin.')
+$('copy').disabled=$('download').disabled=!result;msg.textContent=''
+}
+$('reset').onclick=()=>{input.value=sample();render()}
+$('generate').onclick=()=>{render();if(!$('copy').disabled)msg.textContent=es?'Listo':'Ready'}
+input.oninput=render
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);msg.textContent=es?'Copiado':'Copied'}catch{let r=document.createRange();r.selectNodeContents(out);getSelection().removeAllRanges();getSelection().addRange(r);msg.textContent=es?'Pulsa Ctrl+C':'Press Ctrl+C'}}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.textContent],{type:'text/markdown'}));a.download='CHANGELOG.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('lang').onclick=()=>{let demo=input.value===sample();es=!es;document.documentElement.lang=es?'es':'en';$('lang').textContent=es?'EN':'ES';$('lang').ariaLabel=es?'Switch to English':'Cambiar a español';document.querySelectorAll('[data-es]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=es?e.dataset.es:e.dataset.en});if(demo)input.value=sample();render()}
+$('reset').click()
+const c=document.querySelector('canvas'),ctx=c.getContext('2d'),{sin,cos,PI}=Math
+c.width=1440;c.height=1274;ctx.translate(720,637);ctx.rotate(-.43)
+const point=t=>[(2+cos(3*t))*cos(2*t),(2+cos(3*t))*sin(2*t),sin(3*t)]
+function unit(a){return a.map(v=>v/Math.hypot(...a))}
+let rings=[]
+for(let i=0;i<360;i++){
+let t=i*PI/180,p=point(t),v=unit(point(t+.001).map((x,j)=>x-p[j])),u=unit([-v[1],v[0],0]),w=[-u[1]*v[2],u[0]*v[2],u[1]*v[0]-u[0]*v[1]]
+let path=new Path2D()
+for(let j=0;j<=60;j++){let a=j*PI/30,q=p.map((x,k)=>x+.67*(u[k]*cos(a)+w[k]*sin(a)));path.lineTo(174*q[0],174*(q[1]*.91+q[2]*.41))}
+rings.push({path,z:p[2]*.91-p[1]*.41})}
+for(let {path,z} of rings.sort((a,b)=>a.z-b.z)){ctx.fillStyle='#061339';ctx.fill(path);ctx.lineWidth=2.4;ctx.strokeStyle='hsl('+(211-10*z)+' 100% '+(57+6*z)+'%)';ctx.stroke(path)}
+</script></html>
