@@ -45,18 +45,17 @@ nav .button,.compact{min-height:39px;font-size:14px;padding:0 15px;gap:9px}
 .bars{width:27px;height:13px;transform:skewX(-26deg);background:repeating-linear-gradient(90deg,#358cff 0 4px,transparent 4px 8px);margin-left:3px}
 h1,h2,h3,p{margin:0}
 h1{font-size:min(10.2vw,164px);font-weight:600;letter-spacing:-.062em;line-height:1.08;margin:22px 0 23px -.055em}
-h1:after{content:'';display:inline-block;width:.132em;height:.132em;margin-left:.064em;background:#286fff;border-radius:2px;box-shadow:0 0 30px #125fff47}
+
 p{color:#adb5c4;line-height:1.58;letter-spacing:-.02em}
 .copy p{font-size:clamp(19px,1.52vw,25px);max-width:22em;text-wrap:pretty}
 .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:35px}
 .stage{width:60%;aspect-ratio:1.1;position:absolute;left:49%;display:grid;place-items:center;user-select:none;touch-action:pan-y}
 .stage canvas{width:100%;height:100%;position:absolute;cursor:grab}
+
 .stage canvas:active{cursor:grabbing}
-.cross{position:absolute;font:16px var(--mono);color:#6881a7;pointer-events:none}
-.c1{left:10%;top:13%}.c2{right:10%;top:13%}.c3{left:10%;bottom:13%}.c4{right:10%;bottom:13%}
 .controls{position:absolute;right:0;bottom:20px;gap:9px}
 .controls button{display:flex;gap:8px;align-items:center;justify-content:center;min-height:36px;padding:0 11px;color:#a7b5ca;font:12px var(--mono);border:1px solid #ffffff22;background:#090e19a8;border-radius:6px}
-.controls button:hover,.controls button[aria-pressed=true]{background:#102149;color:#99caff;border-color:#3866ae}
+.controls button:hover,.controls button:focus-visible{background:#102149;color:#99caff;border-color:#3866ae}
 #pause{min-width:36px}
 #pause:after{content:attr(data-caption)}
 .section{padding:clamp(64px,6.6vw,104px) 0}
@@ -80,7 +79,7 @@ textarea,#output{font:14px/1.85 var(--mono);white-space:pre-wrap;overflow-wrap:a
 textarea{width:100%;padding:16px;background:#06080c;border:1px solid #252b38;border-radius:7px;resize:vertical;color:#dfebff;flex:1}
 #output.preview{font:15px/1.5 Arial;white-space:normal}
 #output h3{display:flex;align-items:center;gap:9px;font:600 14px Arial;margin:4px 0 7px}
-#output h3:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--dot)}
+#output h3{color:#97b9ed}
 #output ul{padding:0 0 0 17px;color:#c3ccda;font:15px/1.5 Arial;margin:0 0 18px;list-style:none;white-space:pre-wrap}
 #output li+li{margin-top:5px}
 .bottom{margin-top:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -95,7 +94,7 @@ footer{padding:35px 0;font-size:13px;color:var(--muted)}
 footer .brand{font-size:18px;color:white}
 @media(min-width:901px) and (prefers-reduced-motion:no-preference){.copy>*{animation:appear .72s both cubic-bezier(.16,1,.3,1)}.copy h1{animation-delay:.06s}.copy p{animation-delay:.13s}.copy .actions{animation-delay:.19s}@keyframes appear{from{transform:translateY(17px);opacity:0}}}
 @media(max-width:1050px){.wrap{width:90%}.hero .wrap{min-height:510px}.copy p{font-size:18px;max-width:95%}.actions .button{padding:0 16px}.stage{left:48%}.head{align-items:start;flex-wrap:wrap}}
-@media(max-width:800px){nav{height:69px}.navlinks{display:none}.group{gap:16px}.hero .wrap{display:block}.copy{padding:54px 0 0;width:100%;position:relative}.copy p{max-width:26em;font-size:18px}.copy h1{font-size:min(19vw,110px);margin:18px 0}.actions{margin-top:25px;gap:10px}.stage{position:relative;width:min(114%,560px);left:50%;transform:translateX(-50%);margin:-12px 0 0}.hero:before{mask-image:linear-gradient(transparent 25%,black)}.hero{background:radial-gradient(ellipse 70% 43% at 50% 70%,#102652,transparent 90%),#06080d}.controls{bottom:14px}.hero .wrap{padding-bottom:44px}.split{display:block}.panel+.panel{border-left:0;border-top:1px solid var(--line)}.panel{padding:17px;gap:14px}.tools{padding:13px 17px}.tiny{font-size:10px}.brand{font-size:21px}.head p{font-size:16px}textarea{font-size:16px;min-height:195px}.head{gap:18px}.button{font-size:14px}.actions .button{padding:0 14px;gap:9px}.window .tools>.tiny{letter-spacing:0}.section{padding:54px 0}}
+@media(max-width:800px){nav{height:69px}.navlinks{display:none}.group{gap:16px}.hero .wrap{display:block}.copy{padding:54px 0 0;width:100%;position:relative}.copy p{max-width:26em;font-size:18px}.copy h1{font-size:min(19vw,110px);margin:18px 0}.actions{margin-top:25px;gap:10px}.stage{position:relative;width:min(114%,560px);left:50%;transform:translateX(-50%);margin:8px 0 0}.hero:before{mask-image:linear-gradient(transparent 25%,black)}.hero{background:radial-gradient(ellipse 70% 43% at 50% 70%,#102652,transparent 90%),#06080d}.controls{bottom:14px}.hero .wrap{padding-bottom:44px}.split{display:block}.panel+.panel{border-left:0;border-top:1px solid var(--line)}.panel{padding:17px;gap:14px}.tools{padding:13px 17px}.tiny{font-size:10px}.brand{font-size:21px}.head p{font-size:16px}textarea{font-size:16px;min-height:195px}.head{gap:18px}.button{font-size:14px}.actions .button{padding:0 14px;gap:9px}.window .tools>.tiny{letter-spacing:0}.section{padding:54px 0}}
 @media(max-width:430px){nav .button{padding:0 10px}nav .button svg:last-child{display:none}.actions .button{font-size:13px;min-height:46px;padding:0 12px}.brand{gap:6px}.brand svg{width:29px}.group{gap:12px}.panel .tools{gap:7px}.tabs button{padding:2px 6px}footer{flex-wrap:wrap;gap:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -111,8 +110,8 @@ footer .brand{font-size:18px;color:white}
 <h1>ZeroCore</h1>
 <p data-es="Herramientas para desarrolladores que automatizan las tareas repetitivas de cada nueva versión.">Developer tools that automate the work you repeat with every software release.</p>
 <div class="actions"><a class="button primary" href="#demo"><span data-es="Probar la demo">Try the demo</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V20M5 13L12 20 19 13"/></svg></a><a class="button" href="https://github.com/ZeroCoreLabs/zerocorelabs.github.io"><span data-es="Ver código">View source</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6L2 12 8 18M16 6L22 12 16 18M14 3L10 21"/></svg></a></div></div>
-<div class="stage"><canvas aria-hidden="true"></canvas><div aria-hidden="true"><i class="cross c1">+</i><i class="cross c2">+</i><i class="cross c3">+</i><i class="cross c4">+</i></div></div>
-<div class="controls"><button id="explode" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7L12 2 22 7 12 12Z M2 12L12 17 22 12M2 17L12 22 22 17"/></svg><span>Split layers</span></button>
+<div class="stage"><canvas aria-hidden="true"></canvas></div>
+<div class="controls">
 <button id="pause" aria-label="Pause motion"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path/></svg></button></div>
 </div></section>
 <section class="wrap section" id="demo">
@@ -156,7 +155,7 @@ if(raw||!result)out.textContent=result||(es?'Añade algún cambio.':'Enter a cha
 else groups.forEach((g,i)=>{
  if(!g.length)return
  const h=document.createElement('h3'),list=document.createElement('ul')
- h.textContent=names[i];h.style.setProperty('--dot',['#52d7ac','#55aaff','#bba3ff','#ff997d'][i])
+ h.textContent=names[i]
  for(let item of g){let li=document.createElement('li');li.textContent=item.slice(2);list.append(li)}
  out.append(h,list)
 })
@@ -184,106 +183,66 @@ $('lang').onclick=()=>{
 }
 $('reset').click()
 
-// The two outlines are the same cuts as the wordmark icon. Project each
-// metal plate separately so the seams stay aligned when the stack opens.
+// Circular cross-sections transported along a trefoil knot.
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
-const paths=[[[27,3],[87,3],[99,17],[33,17],[16,34],[16,67],[32,83],[99,83],[84,97],[27,97],[2,72],[2,28]],
- [[35,26],[87,26],[55,58],[87,58],[77,71],[25,71],[57,39],[24,39]]]
 const {sin,cos,PI}=Math,reduce=matchMedia('(prefers-reduced-motion: reduce)')
-let paused=reduce.matches,open=false,t=0,last=0,mx=0,my=0,rx=0,ry=0,gap=0,down=null,visible=true,frame=0,scale=1
+let paused=reduce.matches,t=0,last=0,mx=0,my=0,rx=0,ry=0,down=null,visible=true,frame=0,scale=1
 function controls(){
- let p=$('pause'),e=$('explode')
+ const p=$('pause')
  p.title=paused?(es?'Reproducir':'Play motion'):(es?'Pausar':'Pause motion')
- p.setAttribute('aria-label',p.title);p.dataset.caption=paused?(es?'Animar':'Play'):(es?'Pausa':'Pause')
+ p.setAttribute('aria-label',p.title)
+ p.dataset.caption=paused?(es?'Animar':'Play'):(es?'Pausa':'Pause')
  p.querySelector('path').setAttribute('d',paused?'M3 1L15 8 3 15Z':'M3 2H6V14H3ZM10 2H13V14H10Z')
- e.querySelector('span').textContent=open?(es?'Unir capas':'Assemble'):(es?'Separar capas':'Split layers')
- e.setAttribute('aria-pressed',open)
 }
-function gradient(x,y,X,Y,stops){
- const g=ctx.createLinearGradient(x,y,X,Y)
- stops.forEach(([a,b])=>g.addColorStop(a,b));return g
-}
-function polygon(points){
- ctx.beginPath();for(let [x,y] of points)ctx.lineTo(x,y);ctx.closePath()
-}
-function rim(color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
-function fill(color){ctx.fillStyle=color;ctx.fill()}
+const rings=Array.from({length:336},(_,i)=>{
+ const a=i*2*PI/336,c=cos(2*a),s=sin(2*a),r=2+cos(3*a),dr=-3*sin(3*a)
+ const dx=dr*c-2*r*s,dy=dr*s+2*r*c,dz=3*cos(3*a),n=Math.hypot(dx,dy,dz)
+ return {a,x:r*c,y:r*s,z:sin(3*a),nx:dx/n,ny:dy/n,nz:dz/n}
+})
 function draw(){
- const a=-.48+.17*sin(.8*t)+rx*.55,b=.44+.12*cos(t*.72)-ry*.45,r=-.13+.055*sin(.65*t)
- const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b),cr=cos(r),sr=sin(r)
- ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,660,600)
- ctx.translate(330,298+7*sin(t*1.25));ctx.lineJoin='round'
- const size=3.82-.60*gap
- function project([x,y],z){
-   x=(x-50)*size;y=(y-50)*size
-   let X=x*ca+z*sa,Y=y*cb+x*sa*sb-z*ca*sb,Z=y*sb-x*sa*cb+z*ca*cb
-   let k=1300/(1300-Z)
-   return [(X*cr-Y*sr)*k,(X*sr+Y*cr)*k,Z]
+ ctx.setTransform(scale,0,0,scale,0,0)
+ ctx.clearRect(0,0,660,600)
+ ctx.translate(330,288)
+ ctx.rotate(-.43+t*.115+rx*.32)
+ const pitch=.425+.22*sin(t*.54)+ry*.65,yaw=.24*sin(t*.39)+rx*.6
+ const ca=cos(yaw),sa=sin(yaw),cb=cos(pitch),sb=sin(pitch)
+ for(const ring of rings){
+  const {x,y,z,nx,ny,nz}=ring
+  const depth=ca*z-sa*x,normal=ca*nz-sa*nx
+  ring.X=ca*x+sa*z
+  ring.Y=cb*y+sb*depth
+  ring.Z=cb*depth-sb*y
+  ring.angle=Math.atan2(cb*ny+sb*normal,ca*nx+sa*nz)
+  ring.flat=Math.abs(cb*normal-sb*ny)
  }
- // Thin calibrated dial, behind the model.
- ctx.save();ctx.translate(0,-2);ctx.rotate(.032*t)
- ctx.beginPath();ctx.arc(0,0,258,0,2*PI);rim('#79adff26',.8)
- for(let i=0;i<144;i++){
-  ctx.rotate(PI/72);ctx.beginPath();ctx.moveTo(0,264);ctx.lineTo(0,i%6?267:272);rim(i%6?'#497dc04d':'#7fa6de99',.9)
+ // Back-to-front opaque interiors hide the far side of the braid.
+ rings.sort((a,b)=>a.Z-b.Z)
+ ctx.fillStyle='#061334'
+ ctx.lineWidth=1.04
+ for(const {a,X,Y,Z,angle,flat} of rings){
+  const r=73*(.67+.055*sin(6*a-1.6*t)+.024*cos(3*a+t))
+  ctx.beginPath()
+  ctx.ellipse(X*73,Y*73,r*flat,r,angle,0,PI*2)
+  ctx.fill()
+  ctx.strokeStyle='hsl('+(212-10*Z+4*sin(3*a-t))+' 100% '+(58+6*Z)+'%)'
+  ctx.stroke()
  }
- for(let i=0;i<3;i++){let f=i*2.094+.12*t;ctx.beginPath();ctx.arc(258*cos(f),258*sin(f),2.3,0,PI*2);fill('#75bbff')}
- ctx.restore()
- let glint=65*sin(t*1.12)+rx*88
- const top=gradient(-163+glint,-174,144+glint,189,[[0,'#486f9f'],[.11,'#d7eaff'],[.18,'#8ba3c5'],[.31,'#334462'],[.48,'#18273f'],[.66,'#101929'],[.89,'#405474'],[1,'#a8c3e8']])
- const edge=gradient(-185,-165,125,216,[[0,'#f1ffff'],[.2,'#83bdff'],[.38,'#e1f3ff'],[.52,'#588ac2'],[.65,'#304775'],[.9,'#94c8ff'],[1,'#d6eeff']])
- const blue=gradient(-188,130,148,-174,[[0,'#0040ff'],[.35,'#028fff'],[.62,'#00dcff'],[1,'#005aff']])
- function plate(z,d,kind){
-  const light=kind==='light',outer=kind==='cap',line=kind==='line'
-  for(let shape of paths){
-   let back=shape.map(p=>project(p,z-d)),front=shape.map(p=>project(p,z))
-   if(light){
-    ctx.save();ctx.shadowBlur=22*scale;ctx.shadowColor='#007bff';polygon(front);fill('#005bff');ctx.fill();ctx.restore()
-   }
-   let sides=[]
-   front.forEach((v,i)=>{
-    const j=(i+1)%shape.length,w=front[j],u=back[i]
-    if((w[0]-v[0])*(u[1]-v[1])-(w[1]-v[1])*(u[0]-v[0])>=0)return
-    sides.push({v,w,u,q:back[j],depth:v[2]+w[2]})
-   })
-   for(const {v,w,u,q} of sides.sort((m,n)=>m.depth-n.depth)){
-    polygon([v,w,q,u])
-    let dx=w[0]-v[0],dy=w[1]-v[1],s=dx/Math.hypot(dx,dy)
-    let side=light?gradient(...v.slice(0,2),...w.slice(0,2),[[0,'#b5ffff'],[.2,'#23bcff'],[.57,'#087aff'],[1,'#9bffff']]):
-      line?'#267dff':gradient(...v.slice(0,2),...w.slice(0,2),[[0,'#3f5c80'],[.08,'#132038'],[.5,s>.3?'#1e3656':'#071020'],[.95,'#0c182d'],[1,'#496991']])
-    fill(side);rim(light?'#b2ffff':'#7caefa50',.7)
-   }
-   polygon(front)
-   fill(outer?top:light?blue:line?'#167dff':'#0a1428')
-   rim(outer?edge:light?'#a1f7ff':line?'#53cfff':'#3e6ba9',outer?1.9:1)
-   if(outer){
-    ctx.save();ctx.clip();ctx.shadowColor='#040c1c';ctx.shadowBlur=9*scale;rim('#08132388',6);rim(edge,2)
-    const x=280*sin(.94*t)+rx*210
-    ctx.fillStyle=gradient(x-65,-60,x+65,0,[[0,'#ffffff00'],[.46,'#cfeaff15'],[.5,'#daeaff33'],[.57,'#ffffff0d'],[1,'#ffffff00']])
-    ctx.fillRect(-320,-290,640,580);ctx.restore()
-   }
-  }
- }
- const h=gap*76
- plate(-32-h,13,'metal');plate(-29-h,2,'line');plate(-22-h,6,'metal')
- plate(-13-h*.55,8,'metal');plate(-10-h*.55,2,'line')
- plate(5,12,'light')
- plate(17+h*.55,10,'metal');plate(20+h*.55,2,'line')
- plate(29+h,8,'metal');plate(43+h,13,'cap')
 }
 function tick(now){
- frame=0;if(!visible||document.hidden)return
- let dt=Math.min(.05,(now-last)/1000)
+ frame=0
+ if(!visible||document.hidden)return
+ const dt=Math.min(.05,(now-last)/1000)
  if(dt<.026&&!paused){wake();return}
  last=now
  if(!paused)t+=dt
  const f=reduce.matches?1:1-Math.exp(-9*dt)
- rx+=(mx-rx)*f;ry+=(my-ry)*f;gap+=(Number(open)-gap)*f
+ rx+=(mx-rx)*f;ry+=(my-ry)*f
  draw()
- if(!paused||Math.abs(mx-rx)+Math.abs(my-ry)+Math.abs(Number(open)-gap)>.001)wake()
+ if(!paused||Math.abs(mx-rx)+Math.abs(my-ry)>.001)wake()
 }
 function wake(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
 new ResizeObserver(()=>{
- let width=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2))
+ let width=Math.round(canvas.clientWidth*Math.min(Math.max(1.5,devicePixelRatio),2))
  if(width){scale=width/660;canvas.width=width;canvas.height=Math.round(600*scale);draw()}
 }).observe(canvas)
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(canvas)
@@ -296,7 +255,7 @@ canvas.onpointermove=e=>{
 }
 canvas.onlostpointercapture=()=>{down=null;if(!paused){mx=my=0;wake()}}
 canvas.onpointerleave=()=>{if(!down&&!paused){mx=my=0;wake()}}
-$('explode').onclick=()=>{open=!open;controls();wake()}
+
 $('pause').onclick=()=>{paused=!paused;mx=rx;my=ry;controls();wake()}
 reduce.onchange=()=>{paused=reduce.matches;controls();wake()}
 controls();wake()
