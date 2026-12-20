@@ -1,26 +1,143 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050609">
+<meta name="description" content="ZeroCore builds open-source developer tools. Turn commit messages into release notes in your browser.">
 <title>ZeroCore — Open-source developer tools</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%232d8fff' d='M27 3H87L99 17H33L16 34V67L32 83H99L84 97H27L2 72V28Z M35 26H87L55 58H87L77 71H25L57 39H24Z'/%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:#05070c;color:#f6f8ff;font:16px Arial,sans-serif}main,nav,footer{width:min(1160px,89%);margin:auto}nav,footer,.row,.brand,.btn{display:flex;align-items:center;gap:18px}nav,footer{height:88px;justify-content:space-between}header,section{border-bottom:1px solid #202532}a,button{color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;font:inherit;padding:0}a:hover,button:hover{color:#65c8ff}.brand{font-weight:700;font-size:25px;letter-spacing:-1px;gap:10px}nav .row{gap:30px;font-size:14px}.btn{display:inline-flex;border:1px solid #333b4e;border-radius:9px;padding:14px 20px;font-size:15px;font-weight:600;gap:12px;justify-content:center}.blue{background:#1764fa;color:white;border-color:#2678ff}.blue:hover{background:#327eff;color:white}nav .btn{padding:9px 15px}.hero{position:relative;display:flex;align-items:center;min-height:clamp(550px,46vw,675px)}.intro{position:relative;z-index:1;width:56%}canvas{position:absolute;width:58%;right:-5%;aspect-ratio:1.13;background:radial-gradient(ellipse,#06245577,transparent 69%)}.tag{font:12px monospace;letter-spacing:1.7px;color:#67bdff;text-transform:uppercase}.tag:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#359dff;box-shadow:0 0 12px #008cff;margin-right:11px;vertical-align:2px}h1{font-size:clamp(54px,6.35vw,94px);line-height:1;letter-spacing:-.069em;margin:26px 0 20px}span.accent{background:linear-gradient(105deg,#246cff,#37cdfc);background-clip:text;color:transparent}p{color:#aab4c7;font-size:18px;line-height:1.58;max-width:470px;margin:0 0 30px}.tools{padding:68px 0}h2{font-size:clamp(34px,4vw,56px);letter-spacing:-.055em;margin:16px 0}section p{max-width:740px;font-size:16px}.grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #293247;border-radius:16px;overflow:hidden;background:#0b101b}.panel{padding:24px;min-width:0}.panel+.panel{border-left:1px solid #293247;background:#0d1421}.top{display:flex;align-items:center;justify-content:space-between;height:34px;margin-bottom:16px;font-weight:bold}.small,footer{font-size:14px;color:#93a5c1}textarea,pre{font:15px/1.65 Consolas,monospace;color:#d4e5ff;width:100%;margin:0 0 15px;min-height:220px;white-space:pre-wrap;overflow-wrap:anywhere}textarea{background:#060a12;border:1px solid #273046;border-radius:9px;padding:14px;resize:vertical}pre{max-height:300px;overflow:auto}#ideas{padding:58px 0}.row{flex-wrap:wrap}
-@media(max-width:800px){nav .row{gap:14px}nav .internal{display:none}.hero{display:block;padding:64px 0 12px}.intro{width:100%}canvas{position:relative;width:100%;right:auto;display:block;max-width:480px;margin:auto}h1{font-size:clamp(45px,11vw,75px)}p{font-size:16px}.grid{display:block}.panel+.panel{border:0;border-top:1px solid #293247}nav{height:72px}.brand{font-size:21px}.btn{font-size:14px;padding:13px}.row{gap:10px}.panel{padding:16px}.tools{padding:44px 0}footer{font-size:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#06070a;--line:#232730;--muted:#a0a9ba;--ice:#70bcff;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;color:#f7f9ff;background:var(--bg);font:16px/1.5 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+a,button{font:inherit;text-decoration:none;color:inherit;background:none;border:none;padding:0;cursor:pointer;transition:color .2s,background .2s,border-color .2s,transform .25s}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover,a:hover{color:white}
+:focus-visible{outline:2px solid #61beff;outline-offset:5px}
+.wrap{width:min(87%,1380px);margin:auto}
+nav,.navlinks,.group,.brand,.button,.inline,footer,.tiny,.controls,.head,.tools,.lang{display:flex;align-items:center}
+nav,footer,.head,.tools{justify-content:space-between}
+.group{gap:24px}
+svg{display:block;flex:none}
+header{border-bottom:1px solid #ffffff15;background:#050609;position:relative;z-index:3}
+nav{height:81px;font-size:14px}
+.brand{font-size:23px;font-weight:650;letter-spacing:-1.1px;gap:10px}
+.navlinks{gap:38px;color:#b1b6c1}
+.navlinks a{position:relative;padding:12px 0}
+.navlinks a:after{content:'';position:absolute;bottom:2px;left:0;right:0;height:2px;background:#357fff;transform:scaleX(0);transition:.25s}
+.navlinks a:hover:after{transform:scaleX(1)}
+.lang{gap:7px;color:#c5ccda;font:13px var(--mono)}
+.button{display:inline-flex;justify-content:center;gap:14px;font-weight:550;letter-spacing:-.25px;font-size:15px;line-height:1;border:1px solid #ffffff30;background:#ffffff06;border-radius:8px;padding:0 22px;min-height:50px}
+.button:hover{background:#ffffff10;border-color:#ffffff60;transform:translateY(-2px)}
+nav .button,.compact{min-height:39px;font-size:14px;padding:0 15px;gap:9px}
+.primary{border:1px solid #497fff;background:linear-gradient(180deg,#3077ff,#0b51ee);box-shadow:inset 0 1px 0 #ffffff35,0 5px 25px #004aff29}
+.primary:hover{background:#337aff;box-shadow:0 5px 32px #125cff55}
+.button svg,.inline svg{transition:transform .25s}
+.button:hover svg:last-child,.inline:hover svg{transform:translate(2px,-2px)}
+.hero{isolation:isolate;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 42% 70% at 73% 52%,#0d2248 0,#091329 37%,transparent 86%),linear-gradient(120deg,#07090e,#040509 50%,#06090f)}
+.hero .wrap{position:relative;display:flex;align-items:center;min-height:clamp(575px,48vw,785px)}
+.hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#7eafff11 1px,transparent 1px),linear-gradient(90deg,#7eafff11 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,transparent 25%,black 73%,#0007)}
+.copy{width:53%;z-index:1;pointer-events:none;padding:66px 0 85px}
+.copy>*{pointer-events:auto}
+.tiny{gap:12px;font:11px/1.5 var(--mono);letter-spacing:1.55px;text-transform:uppercase;color:#b9c9de}
+.bars{width:27px;height:13px;transform:skewX(-26deg);background:repeating-linear-gradient(90deg,#358cff 0 4px,transparent 4px 8px);margin-left:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:min(10.2vw,164px);font-weight:600;letter-spacing:-.062em;line-height:1.08;margin:22px 0 23px -.055em}
+h1:after{content:'';display:inline-block;width:.132em;height:.132em;margin-left:.064em;background:#286fff;border-radius:2px;box-shadow:0 0 30px #125fff47}
+p{color:#adb5c4;line-height:1.58;letter-spacing:-.02em}
+.copy p{font-size:clamp(19px,1.52vw,25px);max-width:22em;text-wrap:pretty}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:35px}
+.stage{width:60%;aspect-ratio:1.1;position:absolute;left:49%;display:grid;place-items:center;user-select:none;touch-action:pan-y}
+.stage canvas{width:100%;height:100%;position:absolute;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.cross{position:absolute;font:16px var(--mono);color:#6881a7;pointer-events:none}
+.c1{left:10%;top:13%}.c2{right:10%;top:13%}.c3{left:10%;bottom:13%}.c4{right:10%;bottom:13%}
+.controls{position:absolute;right:0;bottom:20px;gap:9px}
+.controls button{display:flex;gap:8px;align-items:center;justify-content:center;min-height:36px;padding:0 11px;color:#a7b5ca;font:12px var(--mono);border:1px solid #ffffff22;background:#090e19a8;border-radius:6px}
+.controls button:hover,.controls button[aria-pressed=true]{background:#102149;color:#99caff;border-color:#3866ae}
+#pause{min-width:36px}
+#pause:after{content:attr(data-caption)}
+.section{padding:clamp(64px,6.6vw,104px) 0}
+h2{font-size:clamp(40px,4.7vw,74px);font-weight:550;letter-spacing:-.051em;line-height:1.06;margin:18px 0}
+.head{align-items:flex-end;gap:24px;margin-bottom:34px}
+.head p{font-size:17px}
+.inline{gap:8px;font-size:14px;color:#bec8d8;white-space:nowrap}
+.window{border:1px solid #2c303a;background:#0a0c11;border-radius:14px;overflow:hidden}
+.tools{padding:13px 22px;border-bottom:1px solid var(--line);gap:14px;flex-wrap:wrap}
+.window .tiny{font-size:11px;letter-spacing:.5px;text-transform:none;color:#b8c2d4}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.panel{padding:24px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.panel+.panel{border-left:1px solid var(--line);background:#0d1017}
+.panel .tools{padding:0;min-height:32px;border:none;font-size:15px;font-weight:600}
+.panel .group{gap:12px}
+.sub{font-size:13px;font-weight:400;color:#93a5c1}
+.tabs{display:flex;border:1px solid #2a3241;border-radius:6px;padding:2px;gap:2px}
+.tabs button{font-size:12px;font-weight:500;min-height:27px;padding:4px 9px;border-radius:4px;color:#99a5b6}
+.tabs button[aria-pressed=true]{background:#243148;color:#e2eeff}
+textarea,#output{font:14px/1.85 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;min-height:242px;max-height:400px;margin:0}
+textarea{width:100%;padding:16px;background:#06080c;border:1px solid #252b38;border-radius:7px;resize:vertical;color:#dfebff;flex:1}
+#output.preview{font:15px/1.5 Arial;white-space:normal}
+#output h3{display:flex;align-items:center;gap:9px;font:600 14px Arial;margin:4px 0 7px}
+#output h3:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--dot)}
+#output ul{padding:0 0 0 17px;color:#c3ccda;font:15px/1.5 Arial;margin:0 0 18px;list-style:none;white-space:pre-wrap}
+#output li+li{margin-top:5px}
+.bottom{margin-top:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#msg{color:var(--ice);font:12px var(--mono)}
+details{font-size:14px;color:#aeb8ca;margin-top:18px}
+summary{cursor:pointer;width:fit-content}
+details p{max-width:68ch;margin-top:10px}
+#ideas{border-block:1px solid var(--line);background:linear-gradient(110deg,#090c13,#060911)}
+#ideas .head{margin:0;align-items:center}
+#ideas p{max-width:56ch}
+footer{padding:35px 0;font-size:13px;color:var(--muted)}
+footer .brand{font-size:18px;color:white}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){.copy>*{animation:appear .72s both cubic-bezier(.16,1,.3,1)}.copy h1{animation-delay:.06s}.copy p{animation-delay:.13s}.copy .actions{animation-delay:.19s}@keyframes appear{from{transform:translateY(17px);opacity:0}}}
+@media(max-width:1050px){.wrap{width:90%}.hero .wrap{min-height:510px}.copy p{font-size:18px;max-width:95%}.actions .button{padding:0 16px}.stage{left:48%}.head{align-items:start;flex-wrap:wrap}}
+@media(max-width:800px){nav{height:69px}.navlinks{display:none}.group{gap:16px}.hero .wrap{display:block}.copy{padding:54px 0 0;width:100%;position:relative}.copy p{max-width:26em;font-size:18px}.copy h1{font-size:min(19vw,110px);margin:18px 0}.actions{margin-top:25px;gap:10px}.stage{position:relative;width:min(114%,560px);left:50%;transform:translateX(-50%);margin:-12px 0 0}.hero:before{mask-image:linear-gradient(transparent 25%,black)}.hero{background:radial-gradient(ellipse 70% 43% at 50% 70%,#102652,transparent 90%),#06080d}.controls{bottom:14px}.hero .wrap{padding-bottom:44px}.split{display:block}.panel+.panel{border-left:0;border-top:1px solid var(--line)}.panel{padding:17px;gap:14px}.tools{padding:13px 17px}.tiny{font-size:10px}.brand{font-size:21px}.head p{font-size:16px}textarea{font-size:16px;min-height:195px}.head{gap:18px}.button{font-size:14px}.actions .button{padding:0 14px;gap:9px}.window .tools>.tiny{letter-spacing:0}.section{padding:54px 0}}
+@media(max-width:430px){nav .button{padding:0 10px}nav .button svg:last-child{display:none}.actions .button{font-size:13px;min-height:46px;padding:0 12px}.brand{gap:6px}.brand svg{width:29px}.group{gap:12px}.panel .tools{gap:7px}.tabs button{padding:2px 6px}footer{flex-wrap:wrap;gap:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<header><nav><a class="brand" href="#"><svg width="37" height="37" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#104aff"/><stop offset="1" stop-color="#00cbff"/></linearGradient></defs><path fill="url(#g)" d="M27 3H87L99 17H33L16 34V67L32 83H99L84 97H27L2 72V28Z M35 26H87L55 58H87L77 71H25L57 39H24Z"/></svg>ZeroCore</a>
-<div class="row"><a class="internal" href="#demo" data-es="Herramientas">Tools</a><a class="internal" href="#ideas" data-es="Participa">Contribute</a><button id="lang" aria-label="Cambiar a español">ES</button><a class="btn" href="https://github.com/ZeroCoreLabs">GitHub ↗</a></div></nav></header>
-<main><section class="hero"><div class="intro"><div class="tag" data-es="Software de código abierto">Open-source software</div>
-<h1><span data-es="Menos tareas.">Less busywork.</span><br><span class="accent" data-es="Más código.">More building.</span></h1>
-<p data-es="Creamos herramientas para automatizar las tareas que se repiten con cada versión de tu software.">We build developer tools that automate the tasks you repeat every time you ship software.</p>
-<div class="row"><a class="btn blue" href="#demo" data-es="Probar la demo ↓">Try the demo ↓</a><a class="btn" href="https://github.com/ZeroCoreLabs" data-es="Ver en GitHub ↗">View on GitHub ↗</a></div></div><canvas aria-hidden="true"></canvas></section>
-<section class="tools" id="demo"><div class="tag" data-es="01 / Demo interactiva">01 / Interactive demo</div><h2 data-es="Generador de notas de versión">Release notes generator</h2>
-<p data-es="Escribe un cambio por línea. Usa feat: para novedades, fix: para correcciones y remove: para eliminaciones. El resto va en Otros cambios. Todo se procesa en tu navegador.">Enter one change per line. Use feat: for additions, fix: for fixes and remove: for removals. Other lines go under Changes. Everything runs in your browser.</p>
-<div class="grid"><div class="panel"><div class="top"><label for="input" data-es="Tus cambios">Your changes</label><button class="small" id="reset" data-es="Cargar ejemplo">Load sample</button></div><textarea id="input" maxlength="40000" spellcheck="false"></textarea><button class="blue btn" id="generate" data-es="Generar notas →">Generate notes →</button></div>
-<div class="panel"><div class="top"><span data-es="Notas de versión">Release notes</span><button class="small" id="copy" data-es="Copiar">Copy</button></div><pre id="output" aria-live="polite"></pre><button class="btn" id="download" data-es="Descargar .md ↓">Download .md ↓</button> <small role="status" id="msg"></small></div></div></section>
-<section id="ideas"><div class="tag" data-es="02 / Participa">02 / Contribute</div><h2 data-es="¿Qué tarea automatizarías?">What would you automate?</h2><p data-es="Cuéntanos qué pasos repites y qué resultado te gustaría obtener. Las sugerencias en GitHub son públicas. Usa datos de ejemplo.">Tell us which steps you repeat and what the result should look like. GitHub suggestions are public, so please use sample data.</p><a class="btn" href="https://github.com/ZeroCoreLabs/.github/issues/new" data-es="Proponer una idea en GitHub ↗">Suggest an idea on GitHub ↗</a></section></main>
-<footer>© 2026 ZeroCoreLabs<a href="#" data-es="Volver arriba ↑">Back to top ↑</a></footer>
+</head>
+<body id="home">
+<header><nav class="wrap"><a class="brand" href="#home"><svg width="33" height="33" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#104aff"/><stop offset="1" stop-color="#00cbff"/></linearGradient></defs><path fill="url(#g)" d="M27 3H87L99 17H33L16 34V67L32 83H99L84 97H27L2 72V28Z M35 26H87L55 58H87L77 71H25L57 39H24Z"/></svg>ZeroCore</a>
+<div class="navlinks"><a href="#demo" data-es="Herramientas">Tools</a><a href="#guide" data-es="Guía">Guide</a><a href="#ideas" data-es="Participa">Contribute</a></div>
+<div class="group"><button id="lang" class="lang" aria-label="Cambiar a español"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12H22M12 2C6 8 6 16 12 22C18 16 18 8 12 2"/></svg><span>ES</span></button><a class="button" href="https://github.com/ZeroCoreLabs"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.71 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.3-5.3-5.74 0-1.27.46-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.78.12 3.08.74.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.74.42.36.79 1.07.79 2.16v3.16c0 .31.2.66.79.56A11.6 11.6 0 0 0 12 .7"/></svg> GitHub <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div></nav></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="copy">
+<div class="tiny"><i class="bars"></i><span data-es="Estudio de código abierto">Open-source studio</span></div>
+<h1>ZeroCore</h1>
+<p data-es="Herramientas para desarrolladores que automatizan las tareas repetitivas de cada nueva versión.">Developer tools that automate the work you repeat with every software release.</p>
+<div class="actions"><a class="button primary" href="#demo"><span data-es="Probar la demo">Try the demo</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V20M5 13L12 20 19 13"/></svg></a><a class="button" href="https://github.com/ZeroCoreLabs/zerocorelabs.github.io"><span data-es="Ver código">View source</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6L2 12 8 18M16 6L22 12 16 18M14 3L10 21"/></svg></a></div></div>
+<div class="stage"><canvas aria-hidden="true"></canvas><div aria-hidden="true"><i class="cross c1">+</i><i class="cross c2">+</i><i class="cross c3">+</i><i class="cross c4">+</i></div></div>
+<div class="controls"><button id="explode" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7L12 2 22 7 12 12Z M2 12L12 17 22 12M2 17L12 22 22 17"/></svg><span>Split layers</span></button>
+<button id="pause" aria-label="Pause motion"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path/></svg></button></div>
+</div></section>
+<section class="wrap section" id="demo">
+<div class="tiny"><i class="bars"></i><span data-es="Herramienta 01 / Demo">Tool 01 / Live demo</span></div>
+<div class="head"><div><h2 data-es="Notas de versión">Release notes</h2>
+<p data-es="Pega tus cambios, uno por línea. Obtén un resumen ordenado para publicar en GitHub.">Paste one change per line. Get a grouped summary ready to publish on GitHub.</p></div>
+<a class="inline" href="#guide"><span data-es="Cómo funciona">How it works</span> <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V20M5 13L12 20 19 13"/></svg></a></div>
+<div class="window">
+<div class="tools"><span class="tiny"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12H8M16 12H23M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg>CHANGELOG.md</span><span class="tiny"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10H19V21H5ZM8 10V7a4 4 0 0 1 8 0V10M12 14V17"/></svg><span data-es="Solo en tu navegador">Runs locally</span></span></div>
+<div class="split">
+<div class="panel"><div class="tools"><label for="input" data-es="Tus cambios">Your changes</label><div class="group"><button class="sub" id="reset" data-es="Usar ejemplo">Load sample</button><button class="sub" id="clear" data-es="Borrar">Clear</button></div></div>
+<textarea id="input" maxlength="40000" spellcheck="false" placeholder="feat: …&#10;fix: …"></textarea><div class="bottom"><button class="button primary compact" id="generate"><span data-es="Generar notas">Generate notes</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12 13 19"/></svg></button></div></div>
+<div class="panel"><div class="tools"><span data-es="Resultado">Output</span><div class="tabs"><button id="preview" aria-pressed="true" data-es="Vista previa">Preview</button><button id="raw" aria-pressed="false">Markdown</button></div></div>
+<div id="output" class="preview"></div>
+<div class="bottom"><button class="button compact" id="copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8H20V21H8ZM4 16H3V3H15V4"/></svg><span data-es="Copiar">Copy</span></button><button class="button compact" id="download"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2V15M6 9L12 15 18 9M3 16V21H21V16"/></svg><span data-es="Descargar .md">Download .md</span></button><span id="msg" role="status"></span></div></div></div></div>
+<details id="guide"><summary data-es="Guía de formatos y ejemplos">Formatting guide and examples</summary>
+<p data-es="Usa feat: para novedades, fix: para correcciones y remove: para eliminaciones. El resto aparece en Otros cambios. Por ejemplo, fix: Evitar avisos duplicados.">Use feat: for additions, fix: for fixes and remove: for removals. All other lines go under Changes. For example, fix: Prevent duplicate notifications.</p>
+<p data-es="La vista previa muestra el texto agrupado. Markdown es el formato de texto que GitHub convierte en títulos y listas. Revisa las notas antes de compartirlas.">Preview shows your grouped text. Markdown is the plain text format GitHub turns into headings and lists. Review your notes before sharing them.</p></details>
+</section>
+<section id="ideas"><div class="section wrap"><div class="head"><div><div class="tiny"><i class="bars"></i><span data-es="Participa">Contribute</span></div><h2 data-es="¿Qué automatizarías?">What would you automate?</h2><p data-es="Describe la tarea y el resultado que buscas. Las propuestas en GitHub son públicas, así que utiliza datos de ejemplo.">Describe the task and the result you want. GitHub suggestions are public, so please use sample data.</p></div><a class="button" href="https://github.com/ZeroCoreLabs/.github/issues/new"><span data-es="Proponer una idea">Suggest an idea</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div></div></section>
+</main><footer class="wrap"><a class="brand" href="#home"><svg width="33" height="33" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="f" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#104aff"/><stop offset="1" stop-color="#00cbff"/></linearGradient></defs><path fill="url(#f)" d="M27 3H87L99 17H33L16 34V67L32 83H99L84 97H27L2 72V28Z M35 26H87L55 58H87L77 71H25L57 39H24Z"/></svg>ZeroCore</a><span>© 2026 ZeroCoreLabs</span><a class="inline" href="#home"><span data-es="Volver arriba">Back to top</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11L12 4 19 11"/></svg></a></footer>
 <script>
 const $=id=>document.getElementById(id),input=$('input'),out=$('output'),msg=$('msg')
-let es=false
+let es=false,raw=false,result=''
+
 const sample=()=>es?'feat: Exportar informes a PDF\nfix: Evitar avisos duplicados\nperf: Acelerar la búsqueda\nremove: Quitar el menú antiguo':'feat: Export reports as PDF\nfix: Prevent duplicate notifications\nperf: Speed up search\nremove: Retire the legacy menu'
 function render(){
 let groups=[[],[],[],[]],names=es?['Novedades','Correcciones','Otros cambios','Eliminaciones']:['Added','Fixed','Changes','Removed']
@@ -30,26 +147,159 @@ if(!s)continue
 let m=s.match(/^(feat|fix|remove|perf|docs|refactor|chore|test|style|build|ci)(?:\([^)]*\))?!?:\s*(.+)$/i)
 let k=m?m[1].toLowerCase():''
 groups[k==='feat'?0:k==='fix'?1:k==='remove'?3:2].push('- '+(m?m[2]:s))}
-let result=groups.map((g,i)=>g.length?'## '+names[i]+'\n'+g.join('\n'):'').filter(Boolean).join('\n\n')
-out.textContent=result||(es?'Añade algún cambio.':'Enter a change to begin.')
-$('copy').disabled=$('download').disabled=!result;msg.textContent=''
+result=groups.map((g,i)=>g.length?'## '+names[i]+'\n'+g.join('\n'):'').filter(Boolean).join('\n\n')
+
+msg.textContent=''
+out.replaceChildren()
+out.classList.toggle('preview',!raw)
+if(raw||!result)out.textContent=result||(es?'Añade algún cambio.':'Enter a change to begin.')
+else groups.forEach((g,i)=>{
+ if(!g.length)return
+ const h=document.createElement('h3'),list=document.createElement('ul')
+ h.textContent=names[i];h.style.setProperty('--dot',['#52d7ac','#55aaff','#bba3ff','#ff997d'][i])
+ for(let item of g){let li=document.createElement('li');li.textContent=item.slice(2);list.append(li)}
+ out.append(h,list)
+})
+$('copy').disabled=$('download').disabled=$('generate').disabled=!result
 }
+function mode(v){
+ raw=v
+ $('raw').setAttribute('aria-pressed',v);$('preview').setAttribute('aria-pressed',!v)
+ render()
+}
+$('preview').onclick=()=>mode(false)
+$('raw').onclick=()=>mode(true)
+$('clear').onclick=()=>{input.value='';render();input.focus()}
 $('reset').onclick=()=>{input.value=sample();render()}
-$('generate').onclick=()=>{render();if(!$('copy').disabled)msg.textContent=es?'Listo':'Ready'}
+$('generate').onclick=()=>{mode(false);msg.textContent=es?'Listo':'Ready';if(innerWidth<=800)out.parentElement.scrollIntoView({block:'center'})}
 input.oninput=render
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);msg.textContent=es?'Copiado':'Copied'}catch{let r=document.createRange();r.selectNodeContents(out);getSelection().removeAllRanges();getSelection().addRange(r);msg.textContent=es?'Pulsa Ctrl+C':'Press Ctrl+C'}}
-$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.textContent],{type:'text/markdown'}));a.download='CHANGELOG.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-$('lang').onclick=()=>{let demo=input.value===sample();es=!es;document.documentElement.lang=es?'es':'en';$('lang').textContent=es?'EN':'ES';$('lang').ariaLabel=es?'Switch to English':'Cambiar a español';document.querySelectorAll('[data-es]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=es?e.dataset.es:e.dataset.en});if(demo)input.value=sample();render()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(result);msg.textContent=es?'Copiado':'Copied'}catch{mode(true);let r=document.createRange();r.selectNodeContents(out);getSelection().removeAllRanges();getSelection().addRange(r);msg.textContent=es?'Pulsa Ctrl+C':'Press Ctrl+C'}}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([result],{type:'text/markdown'}));a.download='CHANGELOG.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+document.querySelectorAll('a[href="#guide"]').forEach(a=>a.onclick=()=>{$('guide').open=true})
+$('lang').onclick=()=>{
+ let demo=input.value===sample();es=!es;document.documentElement.lang=es?'es':'en'
+ $('lang').querySelector('span').textContent=es?'EN':'ES';$('lang').ariaLabel=es?'Switch to English':'Cambiar a español'
+ document.querySelectorAll('[data-es]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=es?e.dataset.es:e.dataset.en})
+ if(demo)input.value=sample();render();controls()
+}
 $('reset').click()
-const c=document.querySelector('canvas'),ctx=c.getContext('2d'),{sin,cos,PI}=Math
-c.width=1440;c.height=1274;ctx.translate(720,637);ctx.rotate(-.43)
-const point=t=>[(2+cos(3*t))*cos(2*t),(2+cos(3*t))*sin(2*t),sin(3*t)]
-function unit(a){return a.map(v=>v/Math.hypot(...a))}
-let rings=[]
-for(let i=0;i<360;i++){
-let t=i*PI/180,p=point(t),v=unit(point(t+.001).map((x,j)=>x-p[j])),u=unit([-v[1],v[0],0]),w=[-u[1]*v[2],u[0]*v[2],u[1]*v[0]-u[0]*v[1]]
-let path=new Path2D()
-for(let j=0;j<=60;j++){let a=j*PI/30,q=p.map((x,k)=>x+.67*(u[k]*cos(a)+w[k]*sin(a)));path.lineTo(174*q[0],174*(q[1]*.91+q[2]*.41))}
-rings.push({path,z:p[2]*.91-p[1]*.41})}
-for(let {path,z} of rings.sort((a,b)=>a.z-b.z)){ctx.fillStyle='#061339';ctx.fill(path);ctx.lineWidth=2.4;ctx.strokeStyle='hsl('+(211-10*z)+' 100% '+(57+6*z)+'%)';ctx.stroke(path)}
-</script></html>
+
+// The two outlines are the same cuts as the wordmark icon. Project each
+// metal plate separately so the seams stay aligned when the stack opens.
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+const paths=[[[27,3],[87,3],[99,17],[33,17],[16,34],[16,67],[32,83],[99,83],[84,97],[27,97],[2,72],[2,28]],
+ [[35,26],[87,26],[55,58],[87,58],[77,71],[25,71],[57,39],[24,39]]]
+const {sin,cos,PI}=Math,reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let paused=reduce.matches,open=false,t=0,last=0,mx=0,my=0,rx=0,ry=0,gap=0,down=null,visible=true,frame=0,scale=1
+function controls(){
+ let p=$('pause'),e=$('explode')
+ p.title=paused?(es?'Reproducir':'Play motion'):(es?'Pausar':'Pause motion')
+ p.setAttribute('aria-label',p.title);p.dataset.caption=paused?(es?'Animar':'Play'):(es?'Pausa':'Pause')
+ p.querySelector('path').setAttribute('d',paused?'M3 1L15 8 3 15Z':'M3 2H6V14H3ZM10 2H13V14H10Z')
+ e.querySelector('span').textContent=open?(es?'Unir capas':'Assemble'):(es?'Separar capas':'Split layers')
+ e.setAttribute('aria-pressed',open)
+}
+function gradient(x,y,X,Y,stops){
+ const g=ctx.createLinearGradient(x,y,X,Y)
+ stops.forEach(([a,b])=>g.addColorStop(a,b));return g
+}
+function polygon(points){
+ ctx.beginPath();for(let [x,y] of points)ctx.lineTo(x,y);ctx.closePath()
+}
+function rim(color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+function fill(color){ctx.fillStyle=color;ctx.fill()}
+function draw(){
+ const a=-.48+.17*sin(.8*t)+rx*.55,b=.44+.12*cos(t*.72)-ry*.45,r=-.13+.055*sin(.65*t)
+ const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b),cr=cos(r),sr=sin(r)
+ ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,660,600)
+ ctx.translate(330,298+7*sin(t*1.25));ctx.lineJoin='round'
+ const size=3.82-.60*gap
+ function project([x,y],z){
+   x=(x-50)*size;y=(y-50)*size
+   let X=x*ca+z*sa,Y=y*cb+x*sa*sb-z*ca*sb,Z=y*sb-x*sa*cb+z*ca*cb
+   let k=1300/(1300-Z)
+   return [(X*cr-Y*sr)*k,(X*sr+Y*cr)*k,Z]
+ }
+ // Thin calibrated dial, behind the model.
+ ctx.save();ctx.translate(0,-2);ctx.rotate(.032*t)
+ ctx.beginPath();ctx.arc(0,0,258,0,2*PI);rim('#79adff26',.8)
+ for(let i=0;i<144;i++){
+  ctx.rotate(PI/72);ctx.beginPath();ctx.moveTo(0,264);ctx.lineTo(0,i%6?267:272);rim(i%6?'#497dc04d':'#7fa6de99',.9)
+ }
+ for(let i=0;i<3;i++){let f=i*2.094+.12*t;ctx.beginPath();ctx.arc(258*cos(f),258*sin(f),2.3,0,PI*2);fill('#75bbff')}
+ ctx.restore()
+ let glint=65*sin(t*1.12)+rx*88
+ const top=gradient(-163+glint,-174,144+glint,189,[[0,'#486f9f'],[.11,'#d7eaff'],[.18,'#8ba3c5'],[.31,'#334462'],[.48,'#18273f'],[.66,'#101929'],[.89,'#405474'],[1,'#a8c3e8']])
+ const edge=gradient(-185,-165,125,216,[[0,'#f1ffff'],[.2,'#83bdff'],[.38,'#e1f3ff'],[.52,'#588ac2'],[.65,'#304775'],[.9,'#94c8ff'],[1,'#d6eeff']])
+ const blue=gradient(-188,130,148,-174,[[0,'#0040ff'],[.35,'#028fff'],[.62,'#00dcff'],[1,'#005aff']])
+ function plate(z,d,kind){
+  const light=kind==='light',outer=kind==='cap',line=kind==='line'
+  for(let shape of paths){
+   let back=shape.map(p=>project(p,z-d)),front=shape.map(p=>project(p,z))
+   if(light){
+    ctx.save();ctx.shadowBlur=22*scale;ctx.shadowColor='#007bff';polygon(front);fill('#005bff');ctx.fill();ctx.restore()
+   }
+   let sides=[]
+   front.forEach((v,i)=>{
+    const j=(i+1)%shape.length,w=front[j],u=back[i]
+    if((w[0]-v[0])*(u[1]-v[1])-(w[1]-v[1])*(u[0]-v[0])>=0)return
+    sides.push({v,w,u,q:back[j],depth:v[2]+w[2]})
+   })
+   for(const {v,w,u,q} of sides.sort((m,n)=>m.depth-n.depth)){
+    polygon([v,w,q,u])
+    let dx=w[0]-v[0],dy=w[1]-v[1],s=dx/Math.hypot(dx,dy)
+    let side=light?gradient(...v.slice(0,2),...w.slice(0,2),[[0,'#b5ffff'],[.2,'#23bcff'],[.57,'#087aff'],[1,'#9bffff']]):
+      line?'#267dff':gradient(...v.slice(0,2),...w.slice(0,2),[[0,'#3f5c80'],[.08,'#132038'],[.5,s>.3?'#1e3656':'#071020'],[.95,'#0c182d'],[1,'#496991']])
+    fill(side);rim(light?'#b2ffff':'#7caefa50',.7)
+   }
+   polygon(front)
+   fill(outer?top:light?blue:line?'#167dff':'#0a1428')
+   rim(outer?edge:light?'#a1f7ff':line?'#53cfff':'#3e6ba9',outer?1.9:1)
+   if(outer){
+    ctx.save();ctx.clip();ctx.shadowColor='#040c1c';ctx.shadowBlur=9*scale;rim('#08132388',6);rim(edge,2)
+    const x=280*sin(.94*t)+rx*210
+    ctx.fillStyle=gradient(x-65,-60,x+65,0,[[0,'#ffffff00'],[.46,'#cfeaff15'],[.5,'#daeaff33'],[.57,'#ffffff0d'],[1,'#ffffff00']])
+    ctx.fillRect(-320,-290,640,580);ctx.restore()
+   }
+  }
+ }
+ const h=gap*76
+ plate(-32-h,13,'metal');plate(-29-h,2,'line');plate(-22-h,6,'metal')
+ plate(-13-h*.55,8,'metal');plate(-10-h*.55,2,'line')
+ plate(5,12,'light')
+ plate(17+h*.55,10,'metal');plate(20+h*.55,2,'line')
+ plate(29+h,8,'metal');plate(43+h,13,'cap')
+}
+function tick(now){
+ frame=0;if(!visible||document.hidden)return
+ let dt=Math.min(.05,(now-last)/1000)
+ if(dt<.026&&!paused){wake();return}
+ last=now
+ if(!paused)t+=dt
+ const f=reduce.matches?1:1-Math.exp(-9*dt)
+ rx+=(mx-rx)*f;ry+=(my-ry)*f;gap+=(Number(open)-gap)*f
+ draw()
+ if(!paused||Math.abs(mx-rx)+Math.abs(my-ry)+Math.abs(Number(open)-gap)>.001)wake()
+}
+function wake(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
+new ResizeObserver(()=>{
+ let width=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2))
+ if(width){scale=width/660;canvas.width=width;canvas.height=Math.round(600*scale);draw()}
+}).observe(canvas)
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(canvas)
+document.addEventListener('visibilitychange',wake)
+canvas.onpointerdown=e=>{down=[e.clientX,e.clientY,mx,my];canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{
+ if(down){mx=Math.max(-1.32,Math.min(1.42,down[2]+(e.clientX-down[0])*4/canvas.clientWidth));my=Math.min(1.4,Math.max(-1.3,down[3]+(e.clientY-down[1])*4/canvas.clientWidth))}
+ else if(!paused&&e.pointerType==='mouse'){mx=(e.offsetX/canvas.clientWidth-.5)*.8;my=(e.offsetY/canvas.clientHeight-.5)*.8}
+ wake()
+}
+canvas.onlostpointercapture=()=>{down=null;if(!paused){mx=my=0;wake()}}
+canvas.onpointerleave=()=>{if(!down&&!paused){mx=my=0;wake()}}
+$('explode').onclick=()=>{open=!open;controls();wake()}
+$('pause').onclick=()=>{paused=!paused;mx=rx;my=ry;controls();wake()}
+reduce.onchange=()=>{paused=reduce.matches;controls();wake()}
+controls();wake()
+</script>
+</body></html>
+
