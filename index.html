@@ -49,10 +49,10 @@ h1{font-size:min(10.2vw,164px);font-weight:600;letter-spacing:-.062em;line-heigh
 p{color:#adb5c4;line-height:1.58;letter-spacing:-.02em}
 .copy p{font-size:clamp(19px,1.52vw,25px);max-width:22em;text-wrap:pretty}
 .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:35px}
-.stage{width:60%;aspect-ratio:1.1;position:absolute;left:49%;display:grid;place-items:center;user-select:none;touch-action:pan-y}
-.stage canvas{width:100%;height:100%;position:absolute;cursor:grab}
+.stage{width:60%;aspect-ratio:1.1;position:absolute;left:49%;display:grid;place-items:center;pointer-events:none;user-select:none}
+.stage canvas{width:100%;height:100%;position:absolute}
 
-.stage canvas:active{cursor:grabbing}
+
 .controls{position:absolute;right:0;bottom:20px;gap:9px}
 .controls button{display:flex;gap:8px;align-items:center;justify-content:center;min-height:36px;padding:0 11px;color:#a7b5ca;font:12px var(--mono);border:1px solid #ffffff22;background:#090e19a8;border-radius:6px}
 .controls button:hover,.controls button:focus-visible{background:#102149;color:#99caff;border-color:#3866ae}
@@ -97,24 +97,42 @@ footer .brand{font-size:18px;color:white}
 @media(max-width:800px){nav{height:69px}.navlinks{display:none}.group{gap:16px}.hero .wrap{display:block}.copy{padding:54px 0 0;width:100%;position:relative}.copy p{max-width:26em;font-size:18px}.copy h1{font-size:min(19vw,110px);margin:18px 0}.actions{margin-top:25px;gap:10px}.stage{position:relative;width:min(114%,560px);left:50%;transform:translateX(-50%);margin:8px 0 0}.hero:before{mask-image:linear-gradient(transparent 25%,black)}.hero{background:radial-gradient(ellipse 70% 43% at 50% 70%,#102652,transparent 90%),#06080d}.controls{bottom:14px}.hero .wrap{padding-bottom:44px}.split{display:block}.panel+.panel{border-left:0;border-top:1px solid var(--line)}.panel{padding:17px;gap:14px}.tools{padding:13px 17px}.tiny{font-size:10px}.brand{font-size:21px}.head p{font-size:16px}textarea{font-size:16px;min-height:195px}.head{gap:18px}.button{font-size:14px}.actions .button{padding:0 14px;gap:9px}.window .tools>.tiny{letter-spacing:0}.section{padding:54px 0}}
 @media(max-width:430px){nav .button{padding:0 10px}nav .button svg:last-child{display:none}.actions .button{font-size:13px;min-height:46px;padding:0 12px}.brand{gap:6px}.brand svg{width:29px}.group{gap:12px}.panel .tools{gap:7px}.tabs button{padding:2px 6px}footer{flex-wrap:wrap;gap:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+[hidden]{display:none!important}
+.navlinks a[aria-current]{color:#fff}
+.navlinks a[aria-current]:after{transform:scaleX(1)}
+section[tabindex="-1"]:focus,details[tabindex="-1"]:focus{outline:none}
+#demo{padding:32px 0 58px;min-height:calc(100svh - 182px)}
+.return{margin-bottom:32px;width:max-content}
+#demo h2{margin:12px 0}
+#demo .head{margin-bottom:25px}
+#wipe{position:fixed;inset:0 -54%;z-index:20;overflow:hidden;pointer-events:auto;background:linear-gradient(90deg,transparent 0 14%,#071226 24%,#071226 76%,transparent 86%);will-change:transform}
+#wipe svg{width:100%;height:100%}
+@media(max-width:800px){#demo{padding:22px 0 40px}.return{margin-bottom:24px}}
 </style>
 </head>
 <body id="home">
 <header><nav class="wrap"><a class="brand" href="#home"><svg width="33" height="33" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#104aff"/><stop offset="1" stop-color="#00cbff"/></linearGradient></defs><path fill="url(#g)" d="M27 3H87L99 17H33L16 34V67L32 83H99L84 97H27L2 72V28Z M35 26H87L55 58H87L77 71H25L57 39H24Z"/></svg>ZeroCore</a>
-<div class="navlinks"><a href="#demo" data-es="Herramientas">Tools</a><a href="#guide" data-es="Guía">Guide</a><a href="#ideas" data-es="Participa">Contribute</a></div>
+<div class="navlinks"><a href="#demo" data-es="Demo">Demo</a><a href="#guide" data-es="Guía">Guide</a><a href="#ideas" data-es="Participa">Contribute</a></div>
 <div class="group"><button id="lang" class="lang" aria-label="Cambiar a español"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12H22M12 2C6 8 6 16 12 22C18 16 18 8 12 2"/></svg><span>ES</span></button><a class="button" href="https://github.com/ZeroCoreLabs"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.71 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.3-5.3-5.74 0-1.27.46-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.78.12 3.08.74.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.74.42.36.79 1.07.79 2.16v3.16c0 .31.2.66.79.56A11.6 11.6 0 0 0 12 .7"/></svg> GitHub <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div></nav></header>
+<div id="wipe" aria-hidden="true" hidden>
+<svg viewBox="0 0 1000 500" preserveAspectRatio="none" fill="none">
+<defs><linearGradient id="tide"><stop stop-color="#1478ff"/><stop offset=".45" stop-color="#05112a"/><stop offset=".76" stop-color="#041338"/><stop offset="1" stop-color="#1277fa"/></linearGradient></defs>
+<path d="M130 0 Q350 215 110 500H830Q1090 265 830 0Z" fill="url(#tide)"/>
+<g id="traces" stroke="#53c7ff" stroke-width=".7"></g></svg></div>
 <main>
 <section class="hero"><div class="wrap">
 <div class="copy">
 <div class="tiny"><i class="bars"></i><span data-es="Estudio de código abierto">Open-source studio</span></div>
 <h1>ZeroCore</h1>
 <p data-es="Herramientas para desarrolladores que automatizan las tareas repetitivas de cada nueva versión.">Developer tools that automate the work you repeat with every software release.</p>
-<div class="actions"><a class="button primary" href="#demo"><span data-es="Probar la demo">Try the demo</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V20M5 13L12 20 19 13"/></svg></a><a class="button" href="https://github.com/ZeroCoreLabs/zerocorelabs.github.io"><span data-es="Ver código">View source</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6L2 12 8 18M16 6L22 12 16 18M14 3L10 21"/></svg></a></div></div>
+<div class="actions"><a class="button primary" href="#demo"><span data-es="Probar la demo">Try the demo</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12 13 19"/></svg></a><a class="button" href="https://github.com/ZeroCoreLabs/zerocorelabs.github.io"><span data-es="Ver código">View source</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6L2 12 8 18M16 6L22 12 16 18M14 3L10 21"/></svg></a></div></div>
 <div class="stage"><canvas aria-hidden="true"></canvas></div>
 <div class="controls">
 <button id="pause" aria-label="Pause motion"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path/></svg></button></div>
 </div></section>
-<section class="wrap section" id="demo">
+<section class="wrap section" id="demo" hidden>
+<a class="inline return" href="#home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 12H4M11 5L4 12 11 19"/></svg><span data-es="Volver al inicio">Back to home</span></a>
 <div class="tiny"><i class="bars"></i><span data-es="Herramienta 01 / Demo">Tool 01 / Live demo</span></div>
 <div class="head"><div><h2 data-es="Notas de versión">Release notes</h2>
 <p data-es="Pega tus cambios, uno por línea. Obtén un resumen ordenado para publicar en GitHub.">Paste one change per line. Get a grouped summary ready to publish on GitHub.</p></div>
@@ -132,7 +150,7 @@ footer .brand{font-size:18px;color:white}
 <p data-es="La vista previa muestra el texto agrupado. Markdown es el formato de texto que GitHub convierte en títulos y listas. Revisa las notas antes de compartirlas.">Preview shows your grouped text. Markdown is the plain text format GitHub turns into headings and lists. Review your notes before sharing them.</p></details>
 </section>
 <section id="ideas"><div class="section wrap"><div class="head"><div><div class="tiny"><i class="bars"></i><span data-es="Participa">Contribute</span></div><h2 data-es="¿Qué automatizarías?">What would you automate?</h2><p data-es="Describe la tarea y el resultado que buscas. Las propuestas en GitHub son públicas, así que utiliza datos de ejemplo.">Describe the task and the result you want. GitHub suggestions are public, so please use sample data.</p></div><a class="button" href="https://github.com/ZeroCoreLabs/.github/issues/new"><span data-es="Proponer una idea">Suggest an idea</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div></div></section>
-</main><footer class="wrap"><a class="brand" href="#home"><svg width="33" height="33" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="f" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#104aff"/><stop offset="1" stop-color="#00cbff"/></linearGradient></defs><path fill="url(#f)" d="M27 3H87L99 17H33L16 34V67L32 83H99L84 97H27L2 72V28Z M35 26H87L55 58H87L77 71H25L57 39H24Z"/></svg>ZeroCore</a><span>© 2026 ZeroCoreLabs</span><a class="inline" href="#home"><span data-es="Volver arriba">Back to top</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11L12 4 19 11"/></svg></a></footer>
+</main><footer class="wrap"><a class="brand" href="#home"><svg width="33" height="33" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="f" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#104aff"/><stop offset="1" stop-color="#00cbff"/></linearGradient></defs><path fill="url(#f)" d="M27 3H87L99 17H33L16 34V67L32 83H99L84 97H27L2 72V28Z M35 26H87L55 58H87L77 71H25L57 39H24Z"/></svg>ZeroCore</a><span>© 2026 ZeroCoreLabs</span><a class="inline" href="#home"><span data-es="Inicio">Home</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11L12 4 19 11"/></svg></a></footer>
 <script>
 const $=id=>document.getElementById(id),input=$('input'),out=$('output'),msg=$('msg')
 let es=false,raw=false,result=''
@@ -174,19 +192,19 @@ $('generate').onclick=()=>{mode(false);msg.textContent=es?'Listo':'Ready';if(inn
 input.oninput=render
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(result);msg.textContent=es?'Copiado':'Copied'}catch{mode(true);let r=document.createRange();r.selectNodeContents(out);getSelection().removeAllRanges();getSelection().addRange(r);msg.textContent=es?'Pulsa Ctrl+C':'Press Ctrl+C'}}
 $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([result],{type:'text/markdown'}));a.download='CHANGELOG.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-document.querySelectorAll('a[href="#guide"]').forEach(a=>a.onclick=()=>{$('guide').open=true})
+
 $('lang').onclick=()=>{
- let demo=input.value===sample();es=!es;document.documentElement.lang=es?'es':'en'
+ let demo=input.value===sample();es=!es;document.title=es?'ZeroCore — Herramientas de código abierto':'ZeroCore — Open-source developer tools';document.documentElement.lang=es?'es':'en'
  $('lang').querySelector('span').textContent=es?'EN':'ES';$('lang').ariaLabel=es?'Switch to English':'Cambiar a español'
  document.querySelectorAll('[data-es]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=es?e.dataset.es:e.dataset.en})
  if(demo)input.value=sample();render();controls()
 }
 $('reset').click()
 
-// Circular cross-sections transported along a trefoil knot.
+// A travelling wave changes the cross section, centreline and twist together.
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
 const {sin,cos,PI}=Math,reduce=matchMedia('(prefers-reduced-motion: reduce)')
-let paused=reduce.matches,t=0,last=0,mx=0,my=0,rx=0,ry=0,down=null,visible=true,frame=0,scale=1
+let paused=false,t=0,last=0,visible=true,frame=0,scale=1
 function controls(){
  const p=$('pause')
  p.title=paused?(es?'Reproducir':'Play motion'):(es?'Pausar':'Pause motion')
@@ -194,71 +212,154 @@ function controls(){
  p.dataset.caption=paused?(es?'Animar':'Play'):(es?'Pausa':'Pause')
  p.querySelector('path').setAttribute('d',paused?'M3 1L15 8 3 15Z':'M3 2H6V14H3ZM10 2H13V14H10Z')
 }
-const rings=Array.from({length:336},(_,i)=>{
- const a=i*2*PI/336,c=cos(2*a),s=sin(2*a),r=2+cos(3*a),dr=-3*sin(3*a)
- const dx=dr*c-2*r*s,dy=dr*s+2*r*c,dz=3*cos(3*a),n=Math.hypot(dx,dy,dz)
- return {a,x:r*c,y:r*s,z:sin(3*a),nx:dx/n,ny:dy/n,nz:dz/n}
+const rings=Array.from({length:324},(_,i)=>{
+ const a=i*2*PI/324
+ return {a,c:cos(2*a),s:sin(2*a),b:cos(3*a),d:sin(3*a)}
 })
+const palette=Array.from({length:256},(_,i)=>'hsl('+(238-i*.224)+' 100% '+(41+i*.127)+'%)')
 function draw(){
  ctx.setTransform(scale,0,0,scale,0,0)
  ctx.clearRect(0,0,660,600)
- ctx.translate(330,288)
- ctx.rotate(-.43+t*.115+rx*.32)
- const pitch=.425+.22*sin(t*.54)+ry*.65,yaw=.24*sin(t*.39)+rx*.6
+ ctx.translate(330,295)
+ ctx.rotate(-.43+t*.19+.14*sin(t*.82))
+ const pitch=.38+.29*sin(t*.67),yaw=.38*sin(t*.52)
  const ca=cos(yaw),sa=sin(yaw),cb=cos(pitch),sb=sin(pitch)
+ const size=71+1.6*sin(.93*t),twist=.26*sin(.88*t),ct=cos(twist),st=sin(twist)
  for(const ring of rings){
-  const {x,y,z,nx,ny,nz}=ring
-  const depth=ca*z-sa*x,normal=ca*nz-sa*nx
-  ring.X=ca*x+sa*z
-  ring.Y=cb*y+sb*depth
+  const {a,c,s,b,d}=ring
+  const w=4*a-1.6*t,drift=.105*sin(w)
+  const lobe=b*ct-d*st,z=d*ct+b*st
+  const radius=2+lobe+drift,dr=-3*z+.42*cos(w)
+  const x=radius*c,y=radius*s
+  const dx=dr*c-2*radius*s,dy=dr*s+2*radius*c,dz=3*lobe
+  const depth=ca*z-sa*x,n=ca*dz-sa*dx
+  ring.X=size*(ca*x+sa*z)
+  ring.Y=size*(cb*y+sb*depth)
   ring.Z=cb*depth-sb*y
-  ring.angle=Math.atan2(cb*ny+sb*normal,ca*nx+sa*nz)
-  ring.flat=Math.abs(cb*normal-sb*ny)
+  ring.angle=Math.atan2(cb*dy+sb*n,ca*dx+sa*dz)
+  ring.flat=Math.abs(cb*n-sb*dy)/Math.sqrt(dx*dx+dy*dy+dz*dz)
+  ring.width=size*(.66+.079*sin(6*a-2.25*t)+.042*cos(3*a+t))
+  ring.ink=palette[Math.min(255,Math.max(0,Math.round(123+42*ring.Z+40*sin(3*a-1.84*t))))]
  }
- // Back-to-front opaque interiors hide the far side of the braid.
  rings.sort((a,b)=>a.Z-b.Z)
  ctx.fillStyle='#061334'
- ctx.lineWidth=1.04
- for(const {a,X,Y,Z,angle,flat} of rings){
-  const r=73*(.67+.055*sin(6*a-1.6*t)+.024*cos(3*a+t))
+ ctx.lineWidth=1.09
+ for(const ring of rings){
   ctx.beginPath()
-  ctx.ellipse(X*73,Y*73,r*flat,r,angle,0,PI*2)
+  ctx.ellipse(ring.X,ring.Y,ring.width*ring.flat,ring.width,ring.angle,0,PI*2)
   ctx.fill()
-  ctx.strokeStyle='hsl('+(212-10*Z+4*sin(3*a-t))+' 100% '+(58+6*Z)+'%)'
+  ctx.strokeStyle=ring.ink
   ctx.stroke()
  }
 }
 function tick(now){
  frame=0
- if(!visible||document.hidden)return
- const dt=Math.min(.05,(now-last)/1000)
- if(dt<.026&&!paused){wake();return}
+ if(!visible||document.hidden||paused)return
+ const dt=last?Math.min(.05,(now-last)/1000):0
  last=now
- if(!paused)t+=dt
- const f=reduce.matches?1:1-Math.exp(-9*dt)
- rx+=(mx-rx)*f;ry+=(my-ry)*f
- draw()
- if(!paused||Math.abs(mx-rx)+Math.abs(my-ry)>.001)wake()
+ t+=dt*(reduce.matches ? .48 : 1)
+ draw();wake()
 }
-function wake(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
+function wake(){
+ if(!frame&&visible&&!document.hidden&&!paused)frame=requestAnimationFrame(tick)
+}
 new ResizeObserver(()=>{
- let width=Math.round(canvas.clientWidth*Math.min(Math.max(1.5,devicePixelRatio),2))
+ const width=Math.round(canvas.clientWidth*Math.min(Math.max(1.5,devicePixelRatio),2))
  if(width){scale=width/660;canvas.width=width;canvas.height=Math.round(600*scale);draw()}
 }).observe(canvas)
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(canvas)
-document.addEventListener('visibilitychange',wake)
-canvas.onpointerdown=e=>{down=[e.clientX,e.clientY,mx,my];canvas.setPointerCapture(e.pointerId)}
-canvas.onpointermove=e=>{
- if(down){mx=Math.max(-1.32,Math.min(1.42,down[2]+(e.clientX-down[0])*4/canvas.clientWidth));my=Math.min(1.4,Math.max(-1.3,down[3]+(e.clientY-down[1])*4/canvas.clientWidth))}
- else if(!paused&&e.pointerType==='mouse'){mx=(e.offsetX/canvas.clientWidth-.5)*.8;my=(e.offsetY/canvas.clientHeight-.5)*.8}
- wake()
-}
-canvas.onlostpointercapture=()=>{down=null;if(!paused){mx=my=0;wake()}}
-canvas.onpointerleave=()=>{if(!down&&!paused){mx=my=0;wake()}}
-
-$('pause').onclick=()=>{paused=!paused;mx=rx;my=ry;controls();wake()}
-reduce.onchange=()=>{paused=reduce.matches;controls();wake()}
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=0;wake()}).observe(canvas)
+document.addEventListener('visibilitychange',()=>{last=0;wake()})
+$('pause').onclick=()=>{paused=!paused;last=0;controls();wake()}
 controls();wake()
+
+for(let i=0;i<36;i++){
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+ const d=3*i
+ path.setAttribute('d','M'+(830-d)+' 0 Q'+(1090-d*2.7)+' '+(265+d)+' '+(830-d)+' 500 M'+(130+d)+' 0 Q'+(350+2*d)+' '+(215-d)+' '+(110+d)+' 500')
+ path.setAttribute('opacity',1-i/36)
+ $('traces').append(path)
+}
+
+// Separate screens, with real fragment links for sharing and back/forward.
+const home=document.querySelector('.hero'),demo=$('demo'),wipe=$('wipe')
+const isTool=hash=>hash==='#demo'||hash==='#guide'
+// A stationary set of contours for the low-motion crossfade.
+const contour=document.createElementNS('http://www.w3.org/2000/svg','g')
+contour.setAttribute('fill','none')
+for(let i=0;i<32;i++){
+ const line=document.createElementNS('http://www.w3.org/2000/svg','path')
+ line.setAttribute('d','M200 '+(155+i*4)+'C 430 '+(520-i*7)+' 525 '+(-185+i*11)+' 800 '+(265+i*5))
+ line.setAttribute('stroke','#289aff')
+ line.setAttribute('stroke-width','.65')
+ contour.append(line)
+}
+$('traces').after(contour)
+let transitionId=0
+function showPage(hash,focus=true){
+ const tool=isTool(hash)
+ home.hidden=tool
+ demo.hidden=!tool
+ $('ideas').hidden=tool
+ document.querySelectorAll('.navlinks a').forEach(link=>{
+  if(link.hash===hash)link.setAttribute('aria-current','page')
+  else link.removeAttribute('aria-current')
+ })
+ if(hash==='#guide')$('guide').open=true
+ else if(hash==='#demo')$('guide').open=false
+ const destination=hash==='#guide'?$('guide'):hash==='#ideas'?$('ideas'):null
+ if(destination)destination.scrollIntoView({block:'start',behavior:'instant'})
+ else window.scrollTo({top:0,behavior:'instant'})
+ if(focus){
+  const target=destination|| (tool?demo:home)
+  target.setAttribute('tabindex','-1')
+  target.focus({preventScroll:true})
+ }
+}
+function navigate(hash){
+ const id=++transitionId
+ const tool=isTool(hash),changing=tool===demo.hidden
+ wipe.getAnimations().forEach(a=>a.cancel())
+ wipe.hidden=true
+ if(!changing||!wipe.animate){showPage(hash);return}
+ // Sweep a bundle of contour lines across the screen, switching at full cover.
+ const soft=reduce.matches,sign=tool?1:-1
+ const duration=soft?600:880
+ wipe.hidden=false
+ wipe.style.transformOrigin='center'
+ const move=x=>'translate3d('+x*sign+'%,0,0) scaleX('+sign+')'
+ const frames=soft?[{opacity:0},{opacity:1,offset:.42},{opacity:1,offset:.55},{opacity:0}]:
+ [{transform:move(-100),easing:'cubic-bezier(.58,.04,.48,1)'},{transform:move(0),offset:.47,easing:'cubic-bezier(.55,.02,.2,1)'},{transform:move(100)}]
+ const cover=wipe.animate(frames,{duration,fill:'both'})
+ let swapped=false
+ function swap(){
+  if(swapped||transitionId!==id)return
+  swapped=true;showPage(hash)
+  if(hash==='#demo'){
+   const parts=[demo.querySelector('.head'),demo.querySelector('.window'),$('guide')]
+   parts.forEach((part,i)=>part.animate([{opacity:0,transform:soft?'none':'translateY(30px) scale(.98)'},{opacity:1,transform:'none'}],{duration:soft?240:530,delay:i*65,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}))
+  }
+ }
+ function check(){
+  if(transitionId!==id)return
+  if(cover.currentTime>=duration*.46)swap()
+  else if(cover.playState==='running'||cover.pending)requestAnimationFrame(check)
+ }
+ requestAnimationFrame(check)
+ cover.onfinish=()=>{if(id===transitionId){swap();wipe.hidden=true;cover.cancel()}}
+}
+history.scrollRestoration='manual'
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+ event.preventDefault()
+ const hash=link.hash
+ if(hash!==location.hash)history.pushState(null,'',hash)
+ navigate(hash)
+}))
+window.addEventListener('popstate',()=>navigate(location.hash))
+showPage(location.hash,false)
+if(location.hash==='#demo')window.addEventListener('load',()=>{
+ if(location.hash==='#demo')window.scrollTo({top:0,behavior:'instant'})
+},{once:true})
 </script>
 </body></html>
 
