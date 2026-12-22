@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050609">
-<meta name="description" content="ZeroCore builds open-source developer tools. Turn commit messages into release notes in your browser.">
+<meta name="description" content="Explore ZeroCore Extract and Release Notes. Convert PDF tables to Excel and turn commits into release notes.">
 <title>ZeroCore — Open-source developer tools</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%232d8fff' d='M27 3H87L99 17H33L16 34V67L32 83H99L84 97H27L2 72V28Z M35 26H87L55 58H87L77 71H25L57 39H24Z'/%3E%3C/svg%3E">
 <style>
@@ -109,11 +109,21 @@ section[tabindex="-1"]:focus,details[tabindex="-1"]:focus{outline:none}
 #wipe{position:fixed;inset:0 -54%;z-index:20;overflow:hidden;pointer-events:auto;background:linear-gradient(90deg,transparent 0 14%,#071226 24%,#071226 76%,transparent 86%);will-change:transform}
 #wipe svg{width:100%;height:100%}
 @media(max-width:800px){#demo{padding:22px 0 40px}.return{margin-bottom:24px}}
+
+#products{border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.productsGrid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:32px}
+.product{padding:clamp(23px,3vw,42px);border:1px solid #293242;border-radius:20px;background:radial-gradient(ellipse at 95% 0,#102446,transparent 65%),#0a0e15;display:flex;flex-direction:column;align-items:flex-start}
+.product:first-child{background:radial-gradient(ellipse at 95% 0,#252045,transparent 65%),#0b0d17}
+.product h3{font-size:clamp(26px,3vw,39px);line-height:1.2;margin:23px 0 12px;letter-spacing:-.05em}
+.product p{font-size:17px;margin:0 0 30px;color:#b8c2d5;max-width:38ch}
+.product .button{margin-top:auto}
+.product .tiny{color:#92c4ff;font-size:12px}.product:first-child .tiny{color:#c2b5ff}
+@media(max-width:930px){.productsGrid{grid-template-columns:1fr}.navlinks{gap:15px}}
 </style>
 </head>
 <body id="home">
 <header><nav class="wrap"><a class="brand" href="#home"><svg width="33" height="33" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#104aff"/><stop offset="1" stop-color="#00cbff"/></linearGradient></defs><path fill="url(#g)" d="M27 3H87L99 17H33L16 34V67L32 83H99L84 97H27L2 72V28Z M35 26H87L55 58H87L77 71H25L57 39H24Z"/></svg>ZeroCore</a>
-<div class="navlinks"><a href="#demo" data-es="Demo">Demo</a><a href="#guide" data-es="Guía">Guide</a><a href="#ideas" data-es="Participa">Contribute</a></div>
+<div class="navlinks"><a href="#products" data-es="Productos">Products</a><a href="#demo" data-es="Notas de versión">Release notes</a><a href="#guide" data-es="Guía">Guide</a><a href="#ideas" data-es="Participa">Contribute</a></div>
 <div class="group"><button id="lang" class="lang" aria-label="Cambiar a español"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12H22M12 2C6 8 6 16 12 22C18 16 18 8 12 2"/></svg><span>ES</span></button><a class="button" href="https://github.com/ZeroCoreLabs"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.71 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.3-5.3-5.74 0-1.27.46-2.3 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.78.12 3.08.74.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.74.42.36.79 1.07.79 2.16v3.16c0 .31.2.66.79.56A11.6 11.6 0 0 0 12 .7"/></svg> GitHub <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div></nav></header>
 <div id="wipe" aria-hidden="true" hidden>
 <svg viewBox="0 0 1000 500" preserveAspectRatio="none" fill="none">
@@ -125,8 +135,8 @@ section[tabindex="-1"]:focus,details[tabindex="-1"]:focus{outline:none}
 <div class="copy">
 <div class="tiny"><i class="bars"></i><span data-es="Estudio de código abierto">Open-source studio</span></div>
 <h1>ZeroCore</h1>
-<p data-es="Herramientas para desarrolladores que automatizan las tareas repetitivas de cada nueva versión.">Developer tools that automate the work you repeat with every software release.</p>
-<div class="actions"><a class="button primary" href="#demo"><span data-es="Probar la demo">Try the demo</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12 13 19"/></svg></a><a class="button" href="https://github.com/ZeroCoreLabs/zerocorelabs.github.io"><span data-es="Ver código">View source</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6L2 12 8 18M16 6L22 12 16 18M14 3L10 21"/></svg></a></div></div>
+<p data-es="Convierte tablas PDF en hojas de cálculo o prepara notas de versión desde el navegador.">Turn PDF tables into spreadsheets or draft release notes right in your browser.</p>
+<div class="actions"><a class="button primary" href="extract.html"><span data-es="Probar Extract">Try Extract</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12 13 19"/></svg></a><a class="button" href="#products"><span data-es="Ver productos">All products</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6L2 12 8 18M16 6L22 12 16 18M14 3L10 21"/></svg></a></div></div>
 <div class="stage"><canvas aria-hidden="true"></canvas></div>
 <div class="controls">
 <button id="pause" aria-label="Pause motion"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path/></svg></button></div>
@@ -149,6 +159,16 @@ section[tabindex="-1"]:focus,details[tabindex="-1"]:focus{outline:none}
 <p data-es="Usa feat: para novedades, fix: para correcciones y remove: para eliminaciones. El resto aparece en Otros cambios. Por ejemplo, fix: Evitar avisos duplicados.">Use feat: for additions, fix: for fixes and remove: for removals. All other lines go under Changes. For example, fix: Prevent duplicate notifications.</p>
 <p data-es="La vista previa muestra el texto agrupado. Markdown es el formato de texto que GitHub convierte en títulos y listas. Revisa las notas antes de compartirlas.">Preview shows your grouped text. Markdown is the plain text format GitHub turns into headings and lists. Review your notes before sharing them.</p></details>
 </section>
+<section id="products"><div class="section wrap">
+<h2 data-es="Productos">Products</h2>
+<div class="productsGrid">
+<article class="product"><div class="tiny">PDF / XLSX / CSV</div><h3>ZeroCore Extract</h3>
+<p data-es="Extrae tablas de un PDF digital, corrige las celdas y descarga un Excel. Prueba la demo con nuestra factura de ejemplo o con tu archivo.">Extract tables from a digital PDF, edit cells and download an Excel workbook. Try a sample invoice or use your own file.</p>
+<a class="button primary" href="extract.html" data-es="Abrir Extract">Open Extract · ES</a></article>
+<article class="product"><div class="tiny">Git / Markdown</div><h3 data-es="Notas de versión">Release notes</h3>
+<p data-es="Pega tus mensajes de commit y obtén notas de versión ordenadas por tipo de cambio, listas para copiar.">Paste your commit messages and get release notes grouped by change type, ready to copy.</p>
+<a class="button" href="#demo" data-es="Crear notas de versión">Create release notes</a></article>
+</div></div></section>
 <section id="ideas"><div class="section wrap"><div class="head"><div><div class="tiny"><i class="bars"></i><span data-es="Participa">Contribute</span></div><h2 data-es="¿Qué automatizarías?">What would you automate?</h2><p data-es="Describe la tarea y el resultado que buscas. Las propuestas en GitHub son públicas, así que utiliza datos de ejemplo.">Describe the task and the result you want. GitHub suggestions are public, so please use sample data.</p></div><a class="button" href="https://github.com/ZeroCoreLabs/.github/issues/new"><span data-es="Proponer una idea">Suggest an idea</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div></div></section>
 </main><footer class="wrap"><a class="brand" href="#home"><svg width="33" height="33" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="f" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#104aff"/><stop offset="1" stop-color="#00cbff"/></linearGradient></defs><path fill="url(#f)" d="M27 3H87L99 17H33L16 34V67L32 83H99L84 97H27L2 72V28Z M35 26H87L55 58H87L77 71H25L57 39H24Z"/></svg>ZeroCore</a><span>© 2026 ZeroCoreLabs</span><a class="inline" href="#home"><span data-es="Inicio">Home</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11L12 4 19 11"/></svg></a></footer>
 <script>
@@ -299,14 +319,14 @@ function showPage(hash,focus=true){
  const tool=isTool(hash)
  home.hidden=tool
  demo.hidden=!tool
- $('ideas').hidden=tool
+ $('ideas').hidden=tool; $('products').hidden=tool
  document.querySelectorAll('.navlinks a').forEach(link=>{
   if(link.hash===hash)link.setAttribute('aria-current','page')
   else link.removeAttribute('aria-current')
  })
  if(hash==='#guide')$('guide').open=true
  else if(hash==='#demo')$('guide').open=false
- const destination=hash==='#guide'?$('guide'):hash==='#ideas'?$('ideas'):null
+ const destination=hash==='#products'?$('products'):hash==='#guide'?$('guide'):hash==='#ideas'?$('ideas'):null
  if(destination)destination.scrollIntoView({block:'start',behavior:'instant'})
  else window.scrollTo({top:0,behavior:'instant'})
  if(focus){
@@ -362,4 +382,5 @@ if(location.hash==='#demo')window.addEventListener('load',()=>{
 },{once:true})
 </script>
 </body></html>
+
 
